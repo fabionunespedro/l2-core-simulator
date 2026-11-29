@@ -1,8 +1,8 @@
-public class Monstro {
+public class Creature {
     private String nome;
     private int hp;
 
-    public Monstro(String nome, int hp) {
+    public Creature(String nome, int hp) {
         this.nome = nome;
         this.hp = hp;
     }

@@ -1,25 +1,22 @@
-public class Personagem {
-    private String nome;
+public class Player extends Creature{
     private int nivel;
     private int hpMaximo;
-    private int hp;
     private Arma armaEquipada;
 
-    public Personagem(String nome, int nivel, int hpMaximo, int hp, Arma armaEquipada) {
-        this.nome = nome;
+    public Player(String nome, int nivel, int hpMaximo, int hp, Arma armaEquipada) {
+        super(nome, hp);
         this.nivel = nivel;
         this.hpMaximo = hpMaximo;
-        this.hp = hp;
         this.armaEquipada = armaEquipada;
     }
 
-    public void atacar(Monstro alvo) {
+    public void atacar(Monster alvo) {
         alvo.receberDano(armaEquipada.getDano());
     }
 
     public int calcularPorcentagem() {
-        int porcentagem = (int) ((double) hp / hpMaximo * 100);
-        if (porcentagem == 0 && hp > 0) {
+        int porcentagem = (int) ((double) this.getHp() / hpMaximo * 100);
+        if (porcentagem == 0 && this.getHp() > 0) {
             return 1;
         }
         return porcentagem;
@@ -41,10 +38,6 @@ public class Personagem {
         return armaEquipada;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
     public int getNivel() {
         return nivel;
     }
@@ -53,7 +46,4 @@ public class Personagem {
         return hpMaximo;
     }
 
-    public int getHp() {
-        return hp;
-    }
 }
