@@ -22,7 +22,7 @@ public class Main {
             }
         } while (!validarNome(personagem));
 
-        Player personagem1 = new Player(personagem, 20, 500, 360, arma);
+        Player personagem1 = new Player(personagem, 20, 500, 360, arma, 10);
 
         do {
             menu();
