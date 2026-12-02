@@ -22,7 +22,7 @@ public class Main {
             }
         } while (!validarNome(personagem));
 
-        Player personagem1 = new Player(personagem, 20, 500, 360, arma);
+        Player personagem1 = new Player(personagem, 20, 500, 360, arma, 10);
 
         do {
             menu();
@@ -41,9 +41,9 @@ public class Main {
                 }
                 case "2" -> {
 
-                    Monster goblin = new Monster("Goblin", 250);
-                    Monster orc = new Monster("Orc", 180);
-                    Monster lobo = new Monster("Lobo", 90);
+                    Monster goblin = new Monster("Goblin", 250, 20);
+                    Monster orc = new Monster("Orc", 180, 30);
+                    Monster lobo = new Monster("Lobo", 90, 8);
 
                     Monster[] monsters = {goblin, orc, lobo};
 
@@ -53,15 +53,26 @@ public class Main {
                     if (personagem1.getArmaEquipada().getDano() <= 0) {
                         System.out.println("Dano inválido");
                     } else {
-                        for (int i = 0; i < monsters.length && limiteDeTurnos > turnosDaCacada; i++) {
+                        for (int i = 0; i < monsters.length && limiteDeTurnos > turnosDaCacada && !personagem1.estaMorto(); i++) {
                             while (!monsters[i].estaMorto() && turnosDaCacada < limiteDeTurnos) {
                                 turnosDaCacada++;
                                 if (errouGolpe(turnosDaCacada)) {
                                     System.out.println("Turno " + turnosDaCacada + ": " + personagem1.getNome() + " errou o golpe!");
-                                    continue;
+                                } else {
+                                    personagem1.atacar(monsters[i]);
+                                    System.out.println("Turno " + turnosDaCacada + ": " + monsters[i].getNome() + " recebeu " + personagem1.getArmaEquipada().getDano() + " de dano (HP restante: " + monsters[i].getHp() + ")");
                                 }
-                                personagem1.atacar(monsters[i]);
-                                System.out.println("Turno " + turnosDaCacada + ": " + monsters[i].getNome() + " recebeu " + personagem1.getArmaEquipada().getDano() + " de dano (HP restante: " + monsters[i].getHp() + ")");
+
+                                if (!monsters[i].estaMorto()) {
+                                    int hpPersonagem = personagem1.getHp();
+                                    monsters[i].atacar(personagem1);
+                                    System.out.println(monsters[i].getNome() + " atacou " + personagem1.getNome() + ": " + (hpPersonagem - personagem1.getHp()) + " de dano (HP da " + personagem1.getNome() + ": " + personagem1.getHp());
+                                }
+
+                                if (personagem1.estaMorto()){
+                                    System.out.println(personagem1.getNome() + " foi derrotada!");
+                                    break;
+                                }
                             }
                             if (monsters[i].estaMorto()) {
                                 contadorDerrotados++;
