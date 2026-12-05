@@ -1,4 +1,4 @@
-public class Creature {
+abstract class Creature {
     private String nome;
     private int hp;
 
@@ -6,6 +6,8 @@ public class Creature {
         this.nome = nome;
         this.hp = hp;
     }
+
+    abstract void atacar(Creature creature);
 
     public void receberDano(int dano) {
         hp -= dano;
