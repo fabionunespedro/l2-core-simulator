@@ -6,8 +6,9 @@ public class Monster extends Creature {
         this.dano = dano;
     }
 
-    public void atacar(Creature alvo) {
-        alvo.receberDano(dano);
+    @Override
+    void atacar(Creature creature) {
+        creature.receberDano(dano);
     }
 
     public int getDano() {

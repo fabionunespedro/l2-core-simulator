@@ -19,10 +19,6 @@ public class Player extends Creature{
         super.receberDano(danoReduzido);
     }
 
-    public void atacar(Monster alvo) {
-        alvo.receberDano(armaEquipada.getDano());
-    }
-
     public int calcularPorcentagem() {
         int porcentagem = (int) ((double) this.getHp() / hpMaximo * 100);
         if (porcentagem == 0 && this.getHp() > 0) {
@@ -41,6 +37,11 @@ public class Player extends Creature{
         } else {
             return "Morto";
         }
+    }
+
+    @Override
+    void atacar(Creature alvo) {
+        alvo.receberDano(armaEquipada.getDano());
     }
 
     public Arma getArmaEquipada() {
