@@ -40,8 +40,8 @@ public class Player extends Creature{
     }
 
     @Override
-    void atacar(Creature alvo) {
-        alvo.receberDano(armaEquipada.getDano());
+    void atacar(Atacavel atacavel) {
+        atacavel.receberDano(armaEquipada.getDano());
     }
 
     public Arma getArmaEquipada() {
