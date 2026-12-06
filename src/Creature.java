@@ -1,4 +1,4 @@
-abstract class Creature {
+abstract class Creature implements Atacavel {
     private String nome;
     private int hp;
 
@@ -7,8 +7,9 @@ abstract class Creature {
         this.hp = hp;
     }
 
-    abstract void atacar(Creature creature);
+    abstract void atacar(Atacavel atacavel);
 
+    @Override
     public void receberDano(int dano) {
         hp -= dano;
         if (hp < 0) {
@@ -16,6 +17,7 @@ abstract class Creature {
         }
     }
 
+    @Override
     public boolean estaMorto() {
         return hp <= 0;
     }
