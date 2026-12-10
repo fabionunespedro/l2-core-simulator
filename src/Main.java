@@ -8,8 +8,7 @@ public class Main {
         System.out.println("Initialize project lineage 2 core project");
         String buff = "Haste";
         String personagem;
-        char grade;
-        int nivelMinimoGrade;
+        Grade grade;
         String opcaoDeEntrada;
 
         Arma arma = new Arma("Arcana Mace", 45, 125, 1.5);
@@ -49,12 +48,11 @@ public class Main {
                         System.out.println("Grade inválida!");
                         continue;
                     } else {
-                        grade = gradeString.charAt(0);
+                        grade = Grade.converter(gradeString);
                     }
-                    nivelMinimoGrade = obterNivelMinimo(grade);
-                    if (nivelMinimoGrade > 0) {
-                        System.out.println("Equipamento grade " + grade + ": requer nivel " + nivelMinimoGrade);
-                        if (personagem1.getNivel() >= nivelMinimoGrade) {
+                    if (grade != null) {
+                        System.out.println("Equipamento grade " + grade + ": requer nivel " + grade.getNivelMinimo());
+                        if (personagem1.getNivel() >= grade.getNivelMinimo()) {
                             System.out.println("Pode usar");
                         } else {
                             System.out.println("não pode usar");
@@ -67,17 +65,6 @@ public class Main {
                 default -> System.out.println("Opção inválida.");
             }
         } while (!opcaoDeEntrada.equals("0"));
-    }
-
-    static int obterNivelMinimo(char grade) {
-        return switch (grade) {
-            case 'D' -> 20;
-            case 'C' -> 40;
-            case 'B' -> 52;
-            case 'A' -> 61;
-            case 'S' -> 76;
-            default -> 0;
-        };
     }
 
     static String formatarDuracao(int time) {
